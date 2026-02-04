@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head}"></head>
+
+<body>
+
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Farming the Future,<br>Defying Gravity.</h1>
+            <p>Experience the magic of levitating plants and modular garden kits. Perfect for modern homes and
+                internships!</p>
+            <a href="/kits" class="btn-primary">Explore Kits</a>
+        </div>
+        <div class="hero-image">
+            <!-- Placeholder image, ideally a floating plant -->
+            <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                alt="Floating Plant" class="floating-element">
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <div class="container">
+        <h2 style="text-align: center; color: var(--dark-green); margin: 3rem 0;">Featured Collection</h2>
+
+        <div class="product-grid">
+            <!-- Plants -->
+            <div th:each="plant : ${featuredPlants}" class="product-card">
+                <div class="product-image">
+                    <!-- If image is URL -->
+                    <img th:if="${plant.image != null}" th:src="${plant.image}"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3 th:text="${plant.name}">Plant Name</h3>
+                    <p class="price" th:text="${'$' + plant.price}">$0.00</p>
+                    <a href="/plants" class="btn-primary" style="font-size: 0.8rem;">View Details</a>
+                </div>
+            </div>
+
+            <!-- Kits -->
+            <div th:each="kit : ${featuredKits}" class="product-card">
+                <div class="product-image">
+                    <img th:if="${kit.image != null}" th:src="${kit.image}"
+                        style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3 th:text="${kit.name}">Kit Name</h3>
+                    <p class="price" th:text="${'$' + kit.price}">$0.00</p>
+                    <a href="/kits" class="btn-primary" style="font-size: 0.8rem;">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+
+</body>
+
+</html>

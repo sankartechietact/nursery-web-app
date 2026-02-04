@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Nursery</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div th:fragment="navbar">
+        <nav class="navbar">
+            <a href="/" class="navbar-brand">🌿 Nursery</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/plants">Plants</a>
+                <a href="/seeds">Seeds</a>
+                <a href="/kits">Garden Kits</a>
+                <a href="/contact">Contact</a>
+
+                <span sec:authorize="isAuthenticated()">
+                    <a href="/admin/dashboard" style="color: #bc4749;">Dashboard</a>
+                    <form th:action="@{/logout}" method="post" style="display:inline;">
+                        <button type="submit"
+                            style="background:none; border:none; color:white; cursor:pointer; font-weight:500; margin-left:20px; font-family:'Poppins'">Logout</button>
+                    </form>
+                </span>
+                <span sec:authorize="!isAuthenticated()">
+                    <a href="/login">Login</a>
+                </span>
+            </div>
+        </nav>
+    </div>
+
+    <div th:fragment="footer">
+        <footer>
+            <p>&copy; 2026 Nursery. Farming the Future.</p>
+            <p>Follow us for more floating garden tips!</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

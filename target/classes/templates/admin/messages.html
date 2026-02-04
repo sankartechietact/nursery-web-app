@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head}"></head>
+
+<body>
+
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container">
+        <h1 style="margin-bottom: 2rem;">Customer Enquiries</h1>
+
+        <div th:each="msg : ${messages}"
+            style="background:white; padding:1.5rem; margin-bottom:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                <strong th:text="${msg.name}" style="color:var(--primary-green); font-size:1.1rem;">Name</strong>
+                <span th:text="${#temporals.format(msg.date, 'yyyy-MM-dd HH:mm')}"
+                    style="color:#888; font-size:0.9rem;">Date</span>
+            </div>
+            <div style="margin-bottom:0.5rem; color:#666;" th:text="${msg.email}">Email</div>
+            <p th:text="${msg.message}" style="white-space: pre-wrap;">Message preview...</p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(messages)}" style="text-align: center;">No messages found.</div>
+
+        <a href="/admin/dashboard" class="btn-primary" style="display:inline-block; margin-top:2rem;">&larr; Back to
+            Dashboard</a>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head}"></head>
+
+<body>
+
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 2rem 0;">
+            <h1 th:text="${type}" style="color: var(--dark-green);">Products</h1>
+
+            <form th:action="@{/search}" method="get" style="display: flex; gap: 10px;">
+                <input type="text" name="query" placeholder="Search..." class="form-control" style="width: 250px;">
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="product-grid">
+            <div th:each="product : ${products}" class="product-card">
+                <div class="product-image">
+                    <img th:if="${product.image != null}" th:src="${product.image}"
+                        style="width:100%; height:100%; object-fit:cover;">
+                    <div th:if="${product.image == null}"
+                        style="width:100%; height:100%; background:#ddd; display:flex; align-items:center; justify-content:center;">
+                        <span>No Image</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 th:text="${product.name}">Name</h3>
+
+                    <!-- Stock Badge -->
+                    <div th:if="${product.stock > 0}"
+                        style="color: green; font-size: 0.8rem; font-weight: bold; margin-bottom: 0.5rem;">
+                        In Stock
+                    </div>
+                    <div th:if="${product.stock == 0}"
+                        style="color: red; font-size: 0.8rem; font-weight: bold; margin-bottom: 0.5rem;">
+                        Out of Stock
+                    </div>
+
+                    <p th:text="${product.description}"
+                        style="font-size: 0.9rem; color: #666; height: 3rem; overflow: hidden;">Desc</p>
+                    <p class="price" th:text="${'$' + product.price}">$0.00</p>
+                    <button class="btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(products)}" style="text-align: center; width: 100%; grid-column: 1/-1;">
+                <p>No items found in this category.</p>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head}"></head>
+
+<body>
+
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="container">
+        <h1 style="margin-bottom: 2rem;">Admin Dashboard</h1>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${stats.plants}">0</div>
+                <div>Total Plants</div>
+                <a href="/admin/plants/add" style="color: var(--primary-green); display:block; margin-top:10px;">+ Add
+                    Plant</a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${stats.seeds}">0</div>
+                <div>Total Seeds</div>
+                <a href="/admin/seeds/add" style="color: var(--primary-green); display:block; margin-top:10px;">+ Add
+                    Seed</a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${stats.kits}">0</div>
+                <div>Garden Kits</div>
+                <a href="/admin/kits/add" style="color: var(--primary-green); display:block; margin-top:10px;">+ Add
+                    Kit</a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${stats.messages}">0</div>
+                <div>Messages</div>
+                <a href="/admin/messages" style="color: var(--primary-green); display:block; margin-top:10px;">View
+                    All</a>
+            </div>
+        </div>
+
+        <!-- Quick Actions or Recent Items could go here -->
+        <div style="background: white; padding: 2rem; border-radius: 10px;">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/plants">View Public Plants Page</a></li>
+                <li><a href="/seeds">View Public Seeds Page</a></li>
+                <li><a href="/kits">View Public Kits Page</a></li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+</html>
